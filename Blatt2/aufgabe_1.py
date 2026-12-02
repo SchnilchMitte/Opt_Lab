@@ -76,7 +76,7 @@ if __name__ == '__main__':
     
     B_iter, U =qr_alg(B)
     print_results(B_iter, U)
-    print("\n\n\n\n erg: \n", U@B_iter[-1]@U.T)
+    print("\n\n\n\n erg: \n", U @ B_iter[-1]@U.T)
 
     print("test verg. Eig; " ,np.linalg.eigvals(B))
 
