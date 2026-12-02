@@ -13,18 +13,24 @@ b = np.array([
 # len(b) == 2
 # n -1 == 2 - 1 = 1
 
+import numpy as np
+
 def solveUpper(A, b):
-    # xi = 1/rii (bi - für j=i+1 bis n: rij*xj
     n = len(b)
-
     x = np.zeros(n)
-    x[n-1,0] = b[n-1,0] / A[n-1, n-1]
 
-    for i in range(n-2, -1, -1):
+    # über alle zeilen iter
+    for i in range(n - 1, -1, -1):
+
         s = 0
-        for j in range(i+1, n):
+
+        # summe aus der formel. iter über die spalten bzw mult mit bekannten x außer beim 1. durchlauf
+        for j in range(i + 1, n):
             s += A[i, j] * x[j]
-        x[i,0] = (b[i,0] - s) / A[i, i]
+
+        # neues x berechnen 
+        x[i] = (b[i] - s) / A[i, i]
+
     return x
 
 def myQRSolver(A, b):
